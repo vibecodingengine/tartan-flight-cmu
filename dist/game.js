@@ -358,6 +358,13 @@ function update(dt){
   camera.position.set(p.x-dx*zoom,p.y+rise,p.z-dz*zoom);
   const lead=zoom<4?zoom*.25:3;
   camera.lookAt(p.x+dx*lead+(menu&&camera.aspect>1.2?-2:0),p.y+(zoom<4?.9:1.55),p.z+dz*lead);
+  // Swing from a three-quarter view of the ledge into the chase camera.
+  const launch=(1-T.MathUtils.smoothstep(p.time,0,1.28))*(1-T.MathUtils.smoothstep(Math.abs(p.yaw),0,.6));
+  if(launch>0){
+    camera.position.lerp(new T.Vector3(46.94,p.y+3.05,84.43),launch);
+    camera.lookAt(T.MathUtils.lerp(p.x+dx*lead,p.x+(menu&&camera.aspect>1.2?-1.6:.04),launch),
+      p.y+1.55+.17*launch,T.MathUtils.lerp(p.z+dz*lead,p.z-1.1,launch));
+  }
   if(p.done){
     const arc=1.35+Math.min(1,p.after*.08)*.6;
     camera.position.set(p.x-6*Math.sin(arc),p.y+3.35,p.z+6*Math.cos(arc));

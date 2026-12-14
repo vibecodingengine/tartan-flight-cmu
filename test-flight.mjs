@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
-import {advance,spawn,gates,tower,distance,score,targetHeight} from './dist/pilot.js';
+import {advance,spawn,gates,tower,distance,score,targetHeight,floor} from './dist/pilot.js';
 const step=(p,k,n=1)=>{for(let i=0;i<n;i++)advance(p,{turn:0,...k},1/120);};
+const launch=spawn();
+assert.equal(floor(launch.x,launch.z),launch.y);
+for(const side of [-1,1])assert.equal(floor(launch.x+side*2,launch.z),0);
+step(launch,{forward:true},80);
+assert(launch.ground);
+step(launch,{forward:true},20);
+assert(!launch.ground&&launch.z<76);
 for(const turn of [-1,1]){
   const p=spawn();
   step(p,{},120);

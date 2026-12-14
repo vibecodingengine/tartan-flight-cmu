@@ -51,17 +51,32 @@ function lettering(scene, text, x, y, z, width, height, rotation = 0, foreground
 }
 
 function hunt(scene) {
-  box(0x9a9382, 48, 8, 90, 42, 16, 26);
-  box(0x716e62, 48, 16.15, 90, 43, .45, 27);
-  box('library',48,8,76.84,41,15.8,.26);
-  box('library',69.1,8,90,.25,15.8,25.8);
-  for(let i=-8;i<=8;i++)box(0xbfb6a6,48+i*2.55,8,76.52,.22,15.96,.67);
-  box('doors', 48, 2.1, 76.18, 8.2, 4.2, .35);
-  for (let i = -2; i <= 2; i++) box(0xb5a687, 48+i*1.55, 2, 75.95, .11, 3.9, .11);
-  box(0xc8bea5, 48, 4.35, 75.65, 11, .55, 3.5);
-  lettering(scene, 'HUNT LIBRARY', 48, 4.36, 73.87, 6.7, .47, Math.PI);
-  for (let i = 0; i < 4; i++) box(trim, 48, .05+i*.14, 75+i*.37, 11.5, .14, 3.5-i*.45);
-  ground(path,48,72,8,5);
+  // The entrance canopy projects past the north facade, above the main doors.
+  box(0x9a9382,48,8,95,42,16,26);
+  box('roof',48,16.15,95,43,.46,27);
+  box('library',48,8,81.84,41,15.8,.26);
+  box('library',69.1,8,95,.25,15.8,25.8);
+  for(let i=-8;i<=8;i++)box(0xbfb6a6,48+i*2.55,8,81.52,.22,15.96,.67);
+  box('doors',48,2.1,81.18,8.2,4.2,.35);
+  for(let i=-2;i<=2;i++)box(0xb5a687,48+i*1.55,2,80.95,.11,3.9,.11);
+  box(0xc8bea5,48,4.35,80.65,11,.55,3.5);
+  lettering(scene,'HUNT LIBRARY',48,4.36,78.87,6.7,.47,Math.PI);
+  for(let i=0;i<4;i++)box(trim,48,.05+i*.14,80+i*.37,11.5,.14,3.5-i*.45);
+  ground(path,48,74,8,9);
+  box(0x3c4749,48,16.16,78.75,3.1,.36,5.5);
+  for(let i=0;i<11;i++)box('ashlar',48,16.35,76.25+i*.5,2.88,.1,.48);
+  for(const side of [-1,1]){
+    const x=48+side*1.47;
+    box(copper,x,16.31,78.75,.16,.2,5.5);
+    box(0xd4a466,x,16.416,78.75,.045,.012,5.5);
+    box(0x9f2828,x-side*.19,16.407,78.75,.12,.012,5.45);
+    box('ashlar',48+side*11.5,16.56,81.68,19.8,.46,.38);
+    box(copper,48+side*11.5,16.82,81.68,19.8,.08,.46);
+    for(let i=0;i<5;i++)box(0x374349,x,16.81,77.8+i*.9,.06,.88,.06);
+    for(const h of [16.75,17.24])box(copper,x,h,79.6,.07,.065,3.7);
+  }
+  box(trim,48,16.41,76.09,3.1,.04,.18);
+  lettering(scene,'HUNT LIBRARY',48,16.18,75.985,2.94,.32,Math.PI);
   plant(35,57,1.45,4);
   plant(60,60,1.53,1);
   plant(32,68,1.4,8);
