@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A third-person flight across Carnegie Mellon from Hunt Library to Hamerschlag Hall.">
+  <meta name="theme-color" content="#172526">
+  <title>Tartan Flight</title>
+  <link rel="stylesheet" href="./game.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game" aria-label="Tartan Flight game">
+    <canvas id="world" aria-label="3D view of the Carnegie Mellon campus"></canvas>
+    <div id="hud" hidden>
+      <div id="stats"><b id="timer"></b>　<span id="count"></span><div id="goal"></div></div>
+      <canvas id="map" width="470" height="313"></canvas>
+      <div id="direction"></div><div id="toast" role="status"></div>
+      <div id="flight"></div>
+      <div class="keys" data-en="A / D Turn　W Accelerate　S Brake　Space Climb　Shift Dive　R Restart">A / D 转向　 W 加速　 S 刹车　 空格 上升　 Shift 俯冲　 R 重开</div>
+      <div class="touch">
+        <div><button data-k="KeyA">↶</button><button data-k="KeyD">↷</button></div>
+        <div><button data-k="Space" data-en="Climb">上升</button><button data-k="KeyW" data-en="Go">加速</button>
+        <button data-k="ShiftLeft" data-en="Dive">俯冲</button><button data-k="KeyS" data-en="Brake">刹车</button></div>
+      </div>
+    </div>
+    <div id="panel">
+      <small>TARTAN FLIGHT　 /　 CMU</small>
+      <h1 id="title" data-en="Campus Sprint">校园穿环赛</h1>
+      <p id="brief" data-en="Launch from Hunt Library. Fly through <b>any 3 of 11 rings</b>, then brake and land on Hamerschlag Tower. Each extra ring takes 3 seconds off your time.">从 Hunt 屋顶出发，自选路线穿过 <b>11 个光环中的 3 个</b>，再减速降落到 Hamerschlag 塔顶。每多穿一个环，成绩减 3 秒。</p>
+      <p id="record"></p>
+      <p class="keys" data-en="W Accelerate　S Brake　A / D Turn<br>Space Climb　Shift Dive　Esc Pause">W 加速　S 刹车　A / D 转向<br>空格 上升　Shift 俯冲　Esc 暂停</p>
+      <p class="touch" data-en="Hold Go to fly. Turn, climb or dive at the same time.">按住加速前进，可同时转向、上升或俯冲。</p>
+      <button id="primary" data-en="Start flight ↗">开始挑战 ↗</button> <button id="restart" data-en="Restart" hidden>重新开始</button>
+    </div>
+    <dialog id="book"><div><strong id="bookTitle"></strong><button id="closeBook" data-en="Back">返回</button></div>
+      <p data-en="Fly through rings to unlock landmarks. Select one to navigate.">穿环点亮地标。点击任意地点设置导航。</p>
+      <section id="list"></section>
+      <button id="auto" data-en="Auto navigation">恢复自动导航</button>
+    </dialog>
+    <nav><button id="language" lang="en">EN</button> <button id="guide" data-en="Guide">图鉴</button> <button id="sound">音效关</button> <button id="pause" data-en="Pause" hidden>暂停</button></nav>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body></html>
