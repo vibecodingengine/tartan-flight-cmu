@@ -55,7 +55,10 @@ contactShadow.rotation.x=-Math.PI/2;
 contactShadow.scale.set(.68,1.45,1);
 scene.add(contactShadow);
 
-let audio=null, ambient=null, sound=false;
+let audio=null, ambient=null, sound=true;
+const music=new Audio('./flight.mp3');
+music.loop=true;
+music.preload='auto';
 function audioCue(notes) {
   if(!sound||!audio) return;
   const startTime=audio.currentTime;
@@ -72,7 +75,15 @@ function audioCue(notes) {
     osc.stop(t+.43);
   });
 }
-async function toggleSound() {
+function syncSound() {
+  if(!sound||mode!=='play'||ui.book.open){
+    music.pause();
+    if(ambient)ambient.gain.value=0;
+    if(!sound&&audio)audio.suspend().catch(()=>{});
+    return;
+  }
+  // Start both audio paths inside the player's click, tap or key event.
+  music.play().catch(()=>{});
   if (!audio) {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if(!Audio) return;
@@ -90,11 +101,12 @@ async function toggleSound() {
     wind.connect(filter).connect(ambient).connect(audio.destination);
     wind.start();
   }
+  if(audio.state!=='running')audio.resume().catch(()=>{});
+}
+function toggleSound() {
   sound=!sound;
-  if(sound) await audio.resume();
   soundLabel();
-  ui.sound.setAttribute('aria-pressed',String(sound));
-  audioCue([392,523]);
+  syncSound();
 }
 
 import {targetHeight,gates,tower,blocks,spawn,advance,score,distance,floor} from './pilot.js';
@@ -140,7 +152,8 @@ const seconds=t=>t.toFixed(2)+pick(' 秒','s');
 const record=()=>pick('金牌 ≤ 25 秒　','Gold ≤ 25s　')+(isFinite(best)?pick('个人最佳 ','Best ')+seconds(best):pick('银牌 ≤ 40 秒','Silver ≤ 40s'));
 const staticText=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.innerHTML]);
 function soundLabel(){
-  ui.sound.textContent=sound?pick('音效开','Sound on'):pick('音效关','Sound off');
+  ui.sound.textContent=sound?pick('声音开','Sound on'):pick('声音关','Sound off');
+  ui.sound.setAttribute('aria-pressed',String(sound));
 }
 function renderPanel(){
   ui.record.textContent=record();
@@ -199,7 +212,9 @@ function guide(){
   });
   keys.clear();pointers.clear();taps.clear();
   ui.book.showModal();
+  syncSound();
 }
+ui.book.onclose=syncSound;
 ui.guide.onclick=guide;
 ui.closeBook.onclick=()=>ui.book.close();
 ui.auto.onclick=()=>{selected=-1;ui.book.close();};
@@ -216,8 +231,10 @@ function change(next){
   ui.restart.hidden=mode!=='paused';
   ui.record.textContent=record();
   if(ambient)ambient.gain.value=0;
+  syncSound();
 }
 function start(){
+  music.currentTime=0;
   p=spawn();selected=-1;toastEnd=0;
   ui.toast.textContent='';
   change('play');
