@@ -4,6 +4,10 @@
 
 A sunset flight through a stylized Carnegie Mellon campus. Launch from Hunt Library, choose three of eleven rings, and land on the roof of Hamerschlag Tower. An extra ring shaves three seconds off your time. Is the detour worth it?
 
+## Rebuild it with one prompt
+
+Open the [one-shot prompt](PROMPT.md), copy the entire code block, and paste it into a coding agent in an empty folder. The prompt includes the course coordinates, flight rules, artwork sources and playtests.
+
 ## Fly
 
 | Action | Keyboard |
