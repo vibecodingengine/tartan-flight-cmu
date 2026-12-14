@@ -195,8 +195,10 @@ function surface(name,repeat,vertical=1){
 function northCampus(scene){
   // Gates and Hillman, dark metal cladding with offset window bays.
   for(const [x,z,w,d,h] of [[-74,-82.5,32,31,26],[-50.5,-81.5,15,27,20]]){
-    box(0x30393c,x,h/2,z,w,h,d);
-    box(0x788386,x,h-.16,z,w+.2,.32,d+.2);
+    // Only the roof slab reaches the landing plane. Coplanar wall caps flicker.
+    const slab=.32,wall=h-slab;
+    box(0x30393c,x,wall/2,z,w,wall,d);
+    box('roof',x,h-slab/2,z,w+.32,slab,d+.32);
     for(let face=0;face<4;face++){
       const a=face*Math.PI/2;
       const width=face%2?d:w,depth=face%2?w:d;
@@ -205,7 +207,7 @@ function northCampus(scene){
       }
       for(let i=0;i<width/1.5-1;i++){
         const u=-width/2+1.25+i*1.5;
-        panel(0x485058,u,h/2,.04,h,.04);
+        panel(0x485058,u,wall/2,.04,wall,.04);
         for(let j=0;j<h/3-1;j++){
           const r=(i*13+j*7+face)%11;
           if(r<3&&j>1)continue;
